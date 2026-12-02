@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tajni Djed Mraz</title>
+<meta name="description" content="Izvlačenje za Tajnog Djeda Mraza na daljinu: pošalji link, svatko upiše ime, svatko vidi samo svoj par.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#07201a);--band:light-dark(#0f3b2e,#0b2e24);--card:light-dark(#fff,#10342a);--ink:light-dark(#11261f,#eef5f1);--mute:light-dark(#5b6f67,#a8bfb5);--line:light-dark(#dbe5e0,#1f4a3d);--red:#e23b3b;--red2:light-dark(#c42d2d,#ff5a5a);--soft:light-dark(#fdeeee,#3a1d1f)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f4f7f5;--band:#0f3b2e;--card:#fff;--ink:#11261f;--mute:#5b6f67;--line:#dbe5e0;--red2:#c42d2d;--soft:#fdeeee}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+header{background:var(--band);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(56px,8vw,96px);position:relative;overflow:hidden}
+header h1{font-size:clamp(34px,6vw,52px)}
+header a{color:inherit;text-decoration:none}
+header p{margin:10px 0 0;color:#cfe3da;max-width:46ch}
+header svg{position:absolute;right:max(4vw,12px);bottom:-8px;width:clamp(90px,18vw,170px);height:auto}
+main{max-width:640px;margin:-48px auto 48px;padding:0 16px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card+.card{margin-top:16px}
+h2{font-size:28px;margin-bottom:6px}
+.mute{color:var(--mute)}.small{font-size:14px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 160px}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border-radius:12px;border:0;cursor:pointer;background:var(--red);color:#fff}
+button:hover{filter:brightness(1.07)}
+button:disabled{opacity:.45;cursor:not-allowed;filter:none}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.link{background:none;color:var(--red2);padding:6px 8px;min-height:44px}
+.err{color:var(--red2);font-weight:500;min-height:1.4em;margin:8px 0 0}
+.code{font:700 15px/1 Inter,sans-serif;letter-spacing:.08em;background:var(--soft);color:var(--red2);padding:6px 10px;border-radius:8px;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.share input{flex:1 1 220px;font-size:14px}
+.share button{flex:0 0 auto}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:18px 0 6px}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .4s}
+ul{list-style:none;padding:0;margin:14px 0 0}
+li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+li .tag{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--red2);font-weight:700;font-size:13px;flex:none}
+li .nm{flex:1;overflow-wrap:anywhere}
+.pill{font-size:12px;font-weight:600;background:var(--band);color:#fff;padding:2px 8px;border-radius:99px}
+.pill.alt{background:var(--soft);color:var(--red2)}
+li.empty .nm{color:var(--mute);font-style:italic}
+.reveal{text-align:center;padding:8px 0}
+.reveal .big{font-size:clamp(36px,8vw,56px);color:var(--red2);margin:10px 0 4px;overflow-wrap:anywhere}
+.gift{width:120px;height:120px;margin:0 auto;display:block}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+.confirm{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px}
+details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--mute)}
+[hidden]{display:none!important}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/">Tajni Djed Mraz</a></h1>
+  <p>Napravi lobi, pošalji link prijateljima, svatko upiše svoje ime. Kad su svi tu, svatko vidi samo koga je on dobio.</p>
+  <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="48" width="92" height="66" rx="6" fill="#e23b3b"/><rect x="8" y="34" width="104" height="22" rx="5" fill="#ff5a5a"/><rect x="52" y="34" width="16" height="80" fill="#fff"/><path d="M60 34c-10-22-34-18-28-4 4 8 20 6 28 4zm0 0c10-22 34-18 28-4-4 8-20 6-28 4z" fill="#fff"/><rect x="14" y="56" width="92" height="6" fill="#000" opacity=".12"/></svg>
+</header>
+
+<main>
+  <section class="card" id="v-loading"><p class="mute" id="loadMsg">Učitavam…</p></section>
+
+  <section class="card" id="v-home" hidden>
+    <h2>Novi lobi</h2>
+    <p class="mute small">Nakon toga dobit ćeš link koji šalješ ostalima.</p>
+    <form id="fNew">
+      <label for="nName">Tvoje ime</label>
+      <input id="nName" maxlength="40" autocomplete="given-name" placeholder="npr. Ana">
+      <label for="nTitle">Naziv grupe (neobavezno)</label>
+      <input id="nTitle" maxlength="60" placeholder="npr. Ured 2026 ili Obitelj Horvat">
+      <div class="row">
+        <div><label for="nCount">Koliko vas je ukupno?</label><input id="nCount" type="number" min="3" max="60" value="5" inputmode="numeric"></div>
+        <div><label for="nBudget">Budžet (neobavezno)</label><input id="nBudget" maxlength="30" placeholder="npr. do 20 €"></div>
+      </div>
+      <label for="nDate">Datum razmjene (neobavezno)</label>
+      <input id="nDate" maxlength="40" placeholder="npr. 24. prosinca">
+      <p style="margin-top:18px"><button>Napravi lobi</button></p>
+      <p class="err" id="nErr"></p>
+    </form>
+    <details><summary>Imaš kod lobija?</summary>
+      <form id="fCode" class="row" style="margin-top:10px"><input id="jCode" maxlength="5" placeholder="npr. K7XQ2" aria-label="Kod lobija" style="text-transform:uppercase"><button class="ghost" style="flex:0 0 auto">Otvori</button></form>
+    </details>
+  </section>
+
+  <section class="card" id="v-missing" hidden>
+    <h2>Lobi ne postoji</h2>
+    <p class="mute">Provjeri link ili zamoli organizatora da ti ga pošalje ponovno.</p>
+    <p><a href="/">Napravi novi lobi</a></p>
+  </section>
+
+  <section id="v-lobby" hidden>
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <h2 id="lTitle" style="flex:3 1 220px"></h2>
+        <div style="flex:0 0 auto">Kod: <span class="code" id="lCode"></span></div>
+      </div>
+      <div class="meta" id="lMeta"></div>
+      <div id="shareBox">
+        <div class="share">
+          <input id="shareUrl" readonly aria-label="Link na lobi">
+          <button id="bCopy">Kopiraj link</button>
+          <button class="ghost" id="bShare" hidden>Pošalji…</button>
+        </div>
+        <p class="small mute" style="margin:6px 0 0">Pošalji ovaj link svima koji sudjeluju.</p>
+      </div>
+      <div class="bar"><i id="lBar" style="width:0"></i></div>
+      <p class="small mute" id="lCount"></p>
+      <ul id="lList"></ul>
+      <div id="ownerBox" hidden>
+        <div class="row" style="margin-top:14px">
+          <div><label for="oCount">Ukupan broj sudionika</label><input id="oCount" type="number" min="3" max="60" inputmode="numeric"></div>
+          <div style="flex:0 0 auto"><button class="ghost" id="oSave">Spremi broj</button></div>
+        </div>
+        <p class="err" id="oErr"></p>
+      </div>
+    </div>
+
+    <div class="card" id="joinBox" hidden>
+      <h2>Tko si ti?</h2>
+      <p class="mute small">Upiši svoje ime. Po njemu aplikacija zna da ne smiješ dobiti sebe.</p>
+      <form id="fName" class="row" style="margin-top:12px">
+        <input id="myName" maxlength="40" placeholder="Tvoje ime" autocomplete="given-name" aria-label="Tvoje ime">
+        <button style="flex:0 0 auto">Upiši me</button>
+      </form>
+      <p class="err" id="nameErr"></p>
+    </div>
+
+    <div class="card" id="waitBox" hidden>
+      <p id="waitTxt" style="margin:0"></p>
+      <p style="margin:14px 0 0"><button id="bReveal" disabled>Otkrij koga sam dobio</button></p>
+      <p class="small mute" id="waitHint"></p>
+      <button class="link" id="bLeave" hidden>Izađi iz lobija</button>
+      <p class="err" id="revErr"></p>
+    </div>
+
+    <div class="card" id="revealBox" hidden><div class="reveal" id="revInner"></div></div>
+
+    <div class="card" id="lockedOut" hidden>
+      <h2>Izvlačenje je već obavljeno</h2>
+      <p class="mute">Ovaj lobi je zaključan, a na ovom uređaju nisi upisan/a. Ako si se upisao/la na drugom uređaju, otvori svoj osobni link.</p>
+    </div>
+
+    <div class="card" id="personalBox" hidden>
+      <details><summary>Želiš otvoriti ovo i na drugom uređaju?</summary>
+        <p class="small mute">Ovaj link je samo tvoj: preko njega se vidi i tvoj par. Nemoj ga slati drugima.</p>
+        <div class="share"><input id="personalUrl" readonly aria-label="Osobni link"><button class="ghost" id="bCopyMe">Kopiraj</button></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>Parove izvlači server i svakome pokazuje samo njegov. Lobi se briše nakon 60 dana.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const VIEWS=['loading','home','missing','lobby'];
+let code=null,state=null,tok=null,poll=null,open=false,confirmReset=false,busy=false;
+
+const show=v=>VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
+const txt=(el,t)=>{el.textContent=t;return el};
+const mk=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;return e};
+const key=c=>'tdm:'+c;
+const getTok=c=>{try{return localStorage.getItem(key(c))}catch(e){return null}};
+const setTok=(c,t)=>{try{t?localStorage.setItem(key(c),t):localStorage.removeItem(key(c))}catch(e){}};
+
+async function call(method,url,body){
+  const r=await fetch(url,{method,headers:{'Content-Type':'application/json',...(tok?{'X-Token':tok}:{})},body:body?JSON.stringify({...body,token:tok}):undefined});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw Object.assign(new Error(d.error||'Greška ('+r.status+')'),{status:r.status});
+  return d;
+}
+
+async function copy(text,btn,label){
+  try{await navigator.clipboard.writeText(text);txt(btn,'Kopirano ✓')}catch(e){const i=btn.previousElementSibling;i.select();txt(btn,'Označeno, kopiraj ručno')}
+  setTimeout(()=>txt(btn,label),1800);
+}
+
+// ---------- lobi ----------
+async function load(){
+  try{state=await call('GET','/api/lobby/'+code);render()}
+  catch(e){if(e.status===404){stopPoll();show('missing')}else if(!state){txt($('#loadMsg'),'Ne mogu dohvatiti lobi. Pokušavam ponovno…')}}
+}
+function startPoll(){stopPoll();poll=setInterval(()=>{if(!document.hidden)load()},3000)}
+function stopPoll(){clearInterval(poll)}
+
+function render(){
+  const L=state;show('lobby');
+  const me=L.me,locked=L.locked,n=L.people.length,admin=me&&me.admin;
+  if(tok&&!me){setTok(code,null);tok=null}
+  txt($('#lTitle'),L.title||'Tajni Djed Mraz');txt($('#lCode'),L.code);document.title=(L.title||'Lobi')+' · Tajni Djed Mraz';
+  const meta=$('#lMeta');meta.replaceChildren();
+  if(L.budget)meta.append(mk('span',null,'Budžet: '+L.budget));
+  if(L.date)meta.append(mk('span',null,'Razmjena: '+L.date));
+  $('#shareUrl').value=location.origin+'/l/'+L.code;
+  $('#shareBox').hidden=locked;
+  $('#lBar').style.width=Math.min(100,n/L.target*100)+'%';
+  txt($('#lCount'),locked?'Izvlačenje obavljeno · '+n+' sudionika':n+' od '+L.target+' upisano');
+
+  const ul=$('#lList');ul.replaceChildren();
+  L.people.forEach((p,i)=>{
+    const li=mk('li');li.append(mk('span','tag',String(i+1)),mk('span','nm',p.name));
+    if(i===0)li.append(mk('span','pill alt','organizator'));
+    if(me&&p.id===me.id)li.append(mk('span','pill','ti'));
+    if(admin&&!locked&&p.id!==me.id){const b=mk('button','link','Ukloni');b.setAttribute('aria-label','Ukloni '+p.name);b.onclick=()=>act('remove',{id:p.id});li.append(b)}
+    ul.append(li)});
+  if(!locked)for(let i=n;i<L.target;i++){const li=mk('li','empty');li.append(mk('span','tag',String(i+1)),mk('span','nm','čekamo…'));ul.append(li)}
+
+  $('#ownerBox').hidden=!(admin&&!locked);
+  if(admin&&!locked&&document.activeElement!==$('#oCount'))$('#oCount').value=L.target;
+  $('#joinBox').hidden=locked||!!me||n>=L.target;
+  $('#waitBox').hidden=locked||(!me&&n<L.target);
+  $('#lockedOut').hidden=!(locked&&!me);
+  $('#revealBox').hidden=!(locked&&me);
+  $('#personalBox').hidden=!me;
+  if(me)$('#personalUrl').value=location.origin+'/l/'+L.code+'#t='+tok;
+
+  if(!locked){
+    const left=L.target-n,ready=left===0;
+    if(me){
+      txt($('#waitTxt'),'Upisan/a si kao '+me.name+'.');
+      $('#bReveal').hidden=false;$('#bReveal').disabled=!ready||busy;
+      txt($('#waitHint'),ready?'Svi su tu! Prvi klik zaključava lobi i izvlači parove za sve.':'Čekamo još '+left+(left===1?' osobu':' osoba')+'. Gumb se otključa kad se svi upišu.');
+      $('#bLeave').hidden=admin;
+    }else{
+      txt($('#waitTxt'),'Lobi je pun.');$('#bReveal').hidden=true;$('#bLeave').hidden=true;
+      txt($('#waitHint'),'Svi su se već upisali. Ako si se upisao/la na drugom uređaju, otvori svoj osobni link.');
+    }
+  }else if(me)renderReveal();
+}
+
+function renderReveal(){
+  const box=$('#revInner'),L=state;box.replaceChildren();
+  if(!open){
+    const d=mk('div');d.innerHTML='<svg class="gift" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="48" width="92" height="66" rx="6" fill="#e23b3b"/><rect x="8" y="34" width="104" height="22" rx="5" fill="#ff5a5a"/><rect x="52" y="34" width="16" height="80" fill="#fff"/><path d="M60 34c-10-22-34-18-28-4 4 8 20 6 28 4zm0 0c10-22 34-18 28-4-4 8-20 6-28 4z" fill="#fff"/></svg>';
+    box.append(d.firstChild,mk('p',null,'Izvlačenje je gotovo. Otvori kad nitko ne gleda u tvoj ekran.'));
+    const b=mk('button',null,'Otkrij koga sam dobio');b.onclick=()=>{open=true;renderReveal()};box.append(b);
+  }else{
+    const w=mk('div','pop');
+    w.append(mk('p','mute','Ti kupuješ poklon za'),mk('p','big',L.gift||'?'));
+    if(L.budget)w.append(mk('p','small mute','Budžet: '+L.budget));
+    if(L.date)w.append(mk('p','small mute','Razmjena: '+L.date));
+    const b=mk('button','ghost','Sakrij');b.onclick=()=>{open=false;renderReveal()};w.append(b);box.append(w);
+  }
+  if(L.me.admin){
+    const c=mk('div');c.style.marginTop='18px';
+    if(!confirmReset){const r=mk('button','link','Poništi izvlačenje i otvori lobi');r.onclick=()=>{confirmReset=true;renderReveal()};c.append(r)}
+    else{const d=mk('div','confirm');d.append(mk('p',null,'Svi će dobiti nove parove, a stari prestaju vrijediti. Nastaviti?'));
+      const y=mk('button',null,'Da, poništi');y.onclick=()=>{confirmReset=false;open=false;act('reset')};
+      const no=mk('button','ghost','Odustani');no.style.marginLeft='8px';no.onclick=()=>{confirmReset=false;renderReveal()};d.append(y,no);c.append(d)}
+    box.append(c);
+  }
+}
+
+async function act(a,body={}){
+  try{await call('POST','/api/lobby/'+code+'/'+a,body);await load();txt($('#oErr'),'')}
+  catch(e){txt(a==='target'?$('#oErr'):$('#revErr'),e.message)}
+}
+
+function openLobby(c){
+  code=c.toUpperCase();
+  const m=location.hash.match(/^#t=([\w-]{10,})$/);
+  if(m){setTok(code,m[1]);history.replaceState(null,'','/l/'+code)}
+  tok=getTok(code);show('loading');txt($('#loadMsg'),'Učitavam lobi…');
+  load();startPoll();
+}
+
+// ---------- događaji ----------
+$('#fNew').onsubmit=async e=>{e.preventDefault();txt($('#nErr'),'');
+  const btn=$('#fNew button');btn.disabled=true;
+  try{tok=null;const d=await call('POST','/api/lobby',{name:$('#nName').value,title:$('#nTitle').value,target:$('#nCount').value,budget:$('#nBudget').value,date:$('#nDate').value});
+    setTok(d.code,d.token);history.pushState(null,'','/l/'+d.code);openLobby(d.code)}
+  catch(err){txt($('#nErr'),err.message)}finally{btn.disabled=false}};
+
+$('#fCode').onsubmit=e=>{e.preventDefault();const c=$('#jCode').value.trim().toUpperCase();if(/^[A-Z0-9]{5}$/.test(c)){history.pushState(null,'','/l/'+c);openLobby(c)}};
+
+$('#fName').onsubmit=async e=>{e.preventDefault();txt($('#nameErr'),'');
+  const btn=$('#fName button');btn.disabled=true;
+  try{const d=await call('POST','/api/lobby/'+code+'/join',{name:$('#myName').value});tok=d.token;setTok(code,tok);$('#myName').value='';await load()}
+  catch(err){txt($('#nameErr'),err.message)}finally{btn.disabled=false}};
+
+$('#bReveal').onclick=async()=>{busy=true;$('#bReveal').disabled=true;txt($('#revErr'),'');
+  try{state=await call('POST','/api/lobby/'+code+'/draw',{});render()}catch(e){txt($('#revErr'),e.message)}finally{busy=false;if(state&&!state.locked)render()}};
+$('#bLeave').onclick=async()=>{try{await call('POST','/api/lobby/'+code+'/leave',{});setTok(code,null);tok=null;await load()}catch(e){txt($('#revErr'),e.message)}};
+$('#oSave').onclick=()=>act('target',{target:$('#oCount').value});
+$('#bCopy').onclick=()=>copy($('#shareUrl').value,$('#bCopy'),'Kopiraj link');
+$('#bCopyMe').onclick=()=>copy($('#personalUrl').value,$('#bCopyMe'),'Kopiraj');
+if(navigator.share){$('#bShare').hidden=false;$('#bShare').onclick=()=>navigator.share({title:'Tajni Djed Mraz',text:'Uđi u naš lobi za Tajnog Djeda Mraza i upiši svoje ime:',url:$('#shareUrl').value}).catch(()=>{})}
+
+function route(){stopPoll();state=null;open=false;const m=location.pathname.match(/^\/l\/([A-Za-z0-9]{5})\/?$/);if(m)openLobby(m[1]);else{show('home')}}
+window.addEventListener('popstate',route);
+route();
+}
+</script>
+</body>
+</html>
